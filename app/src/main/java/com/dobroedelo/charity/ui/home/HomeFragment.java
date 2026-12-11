@@ -24,6 +24,7 @@ import com.dobroedelo.charity.model.Campaign;
 import com.dobroedelo.charity.model.UserProfile;
 import com.dobroedelo.charity.ui.common.CampaignAdapter;
 import com.dobroedelo.charity.ui.detail.CampaignDetailActivity;
+import com.dobroedelo.charity.ui.donation.DonationBottomSheet;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
@@ -62,7 +63,9 @@ public class HomeFragment extends Fragment {
 
             @Override
             public void onHelpClick(Campaign campaign) {
-                startActivity(CampaignDetailActivity.createIntent(requireContext(), campaign.getId()));
+                DonationBottomSheet sheet = DonationBottomSheet.newInstance(campaign.getId());
+                sheet.setOnDonationCompleteListener(donation -> loadCampaigns());
+                sheet.show(getParentFragmentManager(), "donation_sheet");
             }
 
             @Override

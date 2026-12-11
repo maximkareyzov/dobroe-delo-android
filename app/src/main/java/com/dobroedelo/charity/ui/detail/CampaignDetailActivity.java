@@ -20,6 +20,7 @@ import com.dobroedelo.charity.model.Donation;
 import com.dobroedelo.charity.model.Fund;
 import com.dobroedelo.charity.model.UserProfile;
 import com.dobroedelo.charity.ui.common.BannerStyleHelper;
+import com.dobroedelo.charity.ui.donation.DonationBottomSheet;
 import com.dobroedelo.charity.ui.funds.FundDetailActivity;
 import com.dobroedelo.charity.util.FormatUtils;
 
@@ -75,9 +76,10 @@ public class CampaignDetailActivity extends AppCompatActivity {
     }
 
     protected void onDonateClicked() {
-        if (currentCampaign != null) {
-            Toast.makeText(this, "Переход к пожертвованию: " + currentCampaign.getTitle(), Toast.LENGTH_SHORT).show();
-        }
+        if (currentCampaign == null) return;
+        DonationBottomSheet sheet = DonationBottomSheet.newInstance(currentCampaign.getId());
+        sheet.setOnDonationCompleteListener(donation -> loadData());
+        sheet.show(getSupportFragmentManager(), "donation_sheet");
     }
 
     protected void loadData() {

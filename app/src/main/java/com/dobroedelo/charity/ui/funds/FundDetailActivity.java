@@ -17,6 +17,7 @@ import com.dobroedelo.charity.model.Fund;
 import com.dobroedelo.charity.model.UserProfile;
 import com.dobroedelo.charity.ui.common.CampaignAdapter;
 import com.dobroedelo.charity.ui.detail.CampaignDetailActivity;
+import com.dobroedelo.charity.ui.donation.DonationBottomSheet;
 import com.dobroedelo.charity.util.FormatUtils;
 
 import java.util.ArrayList;
@@ -71,7 +72,9 @@ public class FundDetailActivity extends AppCompatActivity {
 
             @Override
             public void onHelpClick(Campaign campaign) {
-                startActivity(CampaignDetailActivity.createIntent(FundDetailActivity.this, campaign.getId()));
+                DonationBottomSheet sheet = DonationBottomSheet.newInstance(campaign.getId());
+                sheet.setOnDonationCompleteListener(donation -> loadFundCampaigns());
+                sheet.show(getSupportFragmentManager(), "donation_sheet");
             }
 
             @Override
