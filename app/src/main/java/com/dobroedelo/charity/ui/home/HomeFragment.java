@@ -23,6 +23,7 @@ import com.dobroedelo.charity.databinding.FragmentHomeBinding;
 import com.dobroedelo.charity.model.Campaign;
 import com.dobroedelo.charity.model.UserProfile;
 import com.dobroedelo.charity.ui.common.CampaignAdapter;
+import com.dobroedelo.charity.ui.detail.CampaignDetailActivity;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;
@@ -56,12 +57,12 @@ public class HomeFragment extends Fragment {
         adapter = new CampaignAdapter(new CampaignAdapter.Listener() {
             @Override
             public void onCampaignClick(Campaign campaign) {
-                Toast.makeText(requireContext(), campaign.getTitle(), Toast.LENGTH_SHORT).show();
+                startActivity(CampaignDetailActivity.createIntent(requireContext(), campaign.getId()));
             }
 
             @Override
             public void onHelpClick(Campaign campaign) {
-                Toast.makeText(requireContext(), "Пожертвование: " + campaign.getTitle(), Toast.LENGTH_SHORT).show();
+                startActivity(CampaignDetailActivity.createIntent(requireContext(), campaign.getId()));
             }
 
             @Override

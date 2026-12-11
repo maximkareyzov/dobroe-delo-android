@@ -20,5 +20,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.detail.CampaignDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.funds.FundDetailActivity"
+            android:exported="false" />
     </application>
 </manifest>
