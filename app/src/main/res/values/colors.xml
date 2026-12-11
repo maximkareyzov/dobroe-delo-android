@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#1E8E7E</color>
+    <color name="brand_primary_dark">#156B5F</color>
+    <color name="brand_primary_soft">#E5F4F1</color>
+    <color name="brand_accent">#F27D52</color>
+    <color name="brand_accent_soft">#FDECE5</color>
+
+    <color name="bg_screen">#F6F8F7</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="stroke_subtle">#E4EAE7</color>
+
+    <color name="text_primary">#1A2421</color>
+    <color name="text_secondary">#5E6D68</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- цвета для тёмной темы -->
+    <color name="bg_screen_dark">#111816</color>
+    <color name="bg_surface_dark">#1A2421</color>
+    <color name="text_primary_dark">#EEF3F1</color>
+    <color name="text_secondary_dark">#9BAEA8</color>
+</resources>

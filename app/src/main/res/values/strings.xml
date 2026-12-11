@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Доброе Дело</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_funds">Фонды</string>
+    <string name="nav_favorites">Избранное</string>
+    <string name="nav_profile">Профиль</string>
+
+    <string name="placeholder_home_title">Активные сборы</string>
+    <string name="placeholder_home_desc">Здесь появится лента благотворительных сборов, поиск и фильтр по категориям.</string>
+
+    <string name="placeholder_funds_title">Проверенные фонды</string>
+    <string name="placeholder_funds_desc">Здесь будет каталог благотворительных фондов с описанием и отчётностью.</string>
+
+    <string name="placeholder_favorites_title">Избранные сборы</string>
+    <string name="placeholder_favorites_desc">Здесь сохраняются сборы, которые вы отметили, чтобы вернуться к ним позже.</string>
+
+    <string name="placeholder_profile_title">Профиль донора</string>
+    <string name="placeholder_profile_desc">Здесь будут вход через Firebase Auth, общая статистика помощи и история пожертвований.</string>
+</resources>
