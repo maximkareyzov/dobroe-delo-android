@@ -145,8 +145,10 @@
                             android:layout_marginTop="12dp"
                             android:max="100"
                             app:indicatorColor="@color/brand_primary"
+                            app:indicatorTrackGapSize="0dp"
                             app:trackColor="@color/brand_primary_soft"
                             app:trackCornerRadius="4dp"
+                            app:trackStopIndicatorSize="0dp"
                             app:trackThickness="8dp" />
 
                         <TextView
@@ -200,7 +202,7 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:text="Отчёты и документы фонда"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 

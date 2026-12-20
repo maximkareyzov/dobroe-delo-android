@@ -12,5 +12,6 @@
         <item name="colorOnSurface">@color/text_primary_dark</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary_dark</item>
         <item name="android:statusBarColor">@color/bg_screen_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>
