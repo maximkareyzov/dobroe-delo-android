@@ -15,6 +15,10 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 import com.google.firebase.firestore.WriteBatch;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -29,6 +33,8 @@ public class CharityRepository {
 
     private static final String PREFS_FAV = "dobroe_delo_favorites";
     private static final String KEY_FAV_IDS = "favorite_ids";
+    private static final String PREFS_LOCAL = "dobroe_delo_local_data";
+    private static final String KEY_CUSTOM_DONATIONS = "custom_donations";
 
     private static CharityRepository instance;
 
@@ -36,6 +42,7 @@ public class CharityRepository {
     private final List<Fund> localFunds;
     private final List<Campaign> localCampaigns;
     private final List<Donation> localDonations;
+    private final List<Donation> savedCustomDonations;
     private final Set<String> favoriteIds;
 
     private CharityRepository(Context context) {
@@ -43,6 +50,10 @@ public class CharityRepository {
         this.localFunds = SeedData.createFunds();
         this.localCampaigns = SeedData.createCampaigns();
         this.localDonations = SeedData.createInitialDonations(System.currentTimeMillis());
+        this.savedCustomDonations = loadLocalCustomDonations();
+        for (int i = savedCustomDonations.size() - 1; i >= 0; i--) {
+            applyDonationInMemory(savedCustomDonations.get(i));
+        }
         this.favoriteIds = loadLocalFavorites();
     }
 
@@ -347,12 +358,74 @@ public class CharityRepository {
     }
 
     private void applyLocalDonation(String campaignId, Donation donation) {
+        applyDonationInMemory(donation);
+        savedCustomDonations.add(0, donation);
+        saveLocalCustomDonations();
+    }
+
+    private void applyDonationInMemory(Donation donation) {
         localDonations.add(0, donation);
-        Campaign c = findLocalCampaign(campaignId);
+        Campaign c = findLocalCampaign(donation.getCampaignId());
         if (c != null) {
             c.setCollectedAmount(c.getCollectedAmount() + donation.getAmount());
             c.setDonorsCount(c.getDonorsCount() + 1);
         }
+    }
+
+    private List<Donation> loadLocalCustomDonations() {
+        List<Donation> result = new ArrayList<>();
+        SharedPreferences sp = appContext.getSharedPreferences(PREFS_LOCAL, Context.MODE_PRIVATE);
+        String json = sp.getString(KEY_CUSTOM_DONATIONS, null);
+        if (json == null || json.isEmpty()) return result;
+        try {
+            JSONArray array = new JSONArray(json);
+            for (int i = 0; i < array.length(); i++) {
+                JSONObject o = array.getJSONObject(i);
+                result.add(new Donation(
+                        o.getString("id"),
+                        o.getString("campaignId"),
+                        o.getString("campaignTitle"),
+                        o.getString("fundName"),
+                        o.getString("userId"),
+                        o.getString("donorName"),
+                        o.getLong("amount"),
+                        o.getBoolean("recurring"),
+                        o.getBoolean("anonymous"),
+                        o.getString("paymentMethod"),
+                        o.optString("comment", ""),
+                        o.getLong("createdAt")
+                ));
+            }
+        } catch (JSONException ignored) {
+            // если формат сохранённых данных повреждён, просто пропускаем
+        }
+        return result;
+    }
+
+    private void saveLocalCustomDonations() {
+        JSONArray array = new JSONArray();
+        try {
+            for (Donation d : savedCustomDonations) {
+                JSONObject o = new JSONObject();
+                o.put("id", d.getId());
+                o.put("campaignId", d.getCampaignId());
+                o.put("campaignTitle", d.getCampaignTitle());
+                o.put("fundName", d.getFundName());
+                o.put("userId", d.getUserId());
+                o.put("donorName", d.getDonorName());
+                o.put("amount", d.getAmount());
+                o.put("recurring", d.isRecurring());
+                o.put("anonymous", d.isAnonymous());
+                o.put("paymentMethod", d.getPaymentMethod());
+                o.put("comment", d.getComment() != null ? d.getComment() : "");
+                o.put("createdAt", d.getCreatedAt());
+                array.put(o);
+            }
+        } catch (JSONException ignored) {
+            return;
+        }
+        SharedPreferences sp = appContext.getSharedPreferences(PREFS_LOCAL, Context.MODE_PRIVATE);
+        sp.edit().putString(KEY_CUSTOM_DONATIONS, array.toString()).apply();
     }
 
     @Nullable
