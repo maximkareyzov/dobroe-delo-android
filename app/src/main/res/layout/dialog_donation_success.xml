@@ -35,10 +35,23 @@
         android:textSize="14sp" />
 
     <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnShareReceipt"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:text="Поделиться чеком"
+        android:textAllCaps="false"
+        android:textColor="@color/brand_primary"
+        android:textStyle="bold"
+        app:cornerRadius="12dp"
+        app:strokeColor="@color/brand_primary" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCloseReceipt"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="8dp"
         android:backgroundTint="@color/brand_primary"
         android:text="Отлично"
         android:textAllCaps="false"
