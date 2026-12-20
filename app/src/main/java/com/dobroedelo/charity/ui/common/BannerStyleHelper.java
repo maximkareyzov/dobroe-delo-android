@@ -25,4 +25,21 @@ public final class BannerStyleHelper {
                 return R.drawable.bg_banner_children;
         }
     }
+
+    @DrawableRes
+    public static int getIllustrationDrawable(String bannerKey) {
+        if (bannerKey == null) return R.drawable.ill_children;
+        switch (bannerKey) {
+            case "animals":
+                return R.drawable.ill_animals;
+            case "medicine":
+                return R.drawable.ill_medicine;
+            case "ecology":
+                return R.drawable.ill_ecology;
+            case "elderly":
+                return R.drawable.ill_elderly;
+            default:
+                return R.drawable.ill_children;
+        }
+    }
 }

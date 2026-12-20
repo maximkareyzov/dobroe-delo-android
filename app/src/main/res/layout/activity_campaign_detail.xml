@@ -27,6 +27,14 @@
                 android:layout_height="220dp"
                 android:background="@drawable/bg_banner_animals">
 
+                <ImageView
+                    android:id="@+id/ivHeroIllustration"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ill_animals" />
+
                 <ImageButton
                     android:id="@+id/btnBack"
                     android:layout_width="42dp"

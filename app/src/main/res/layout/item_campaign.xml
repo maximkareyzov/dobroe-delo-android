@@ -23,6 +23,14 @@
             android:layout_height="156dp"
             android:background="@drawable/bg_banner_children">
 
+            <ImageView
+                android:id="@+id/ivBannerIllustration"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ill_children" />
+
             <TextView
                 android:id="@+id/tvCategoryBadge"
                 android:layout_width="wrap_content"

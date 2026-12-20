@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+    <!-- soft background circles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.28"
+        android:pathData="M280,25m-65,0a65,65 0,1 1,130 0a65,65 0,1 1,-130 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.22"
+        android:pathData="M65,145m-55,0a55,55 0,1 1,110 0a55,55 0,1 1,-110 0" />
+    <path
+        android:fillColor="#F27D52"
+        android:fillAlpha="0.16"
+        android:pathData="M180,90m-56,0a56,56 0,1 1,112 0a56,56 0,1 1,-112 0" />
+    <!-- subtle decorative sparkles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.7"
+        android:pathData="M115,48l3,8 8,3 -8,3 -3,8 -3,-8 -8,-3 8,-3z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6"
+        android:pathData="M248,118l2.5,6.5 6.5,2.5 -6.5,2.5 -2.5,6.5 -2.5,-6.5 -6.5,-2.5 6.5,-2.5z" />
+    <!-- central warm heart -->
+    <path
+        android:fillColor="#F27D52"
+        android:pathData="M180,126 C180,126 142,101 142,76 C142,63 152,54 164,54 C171,54 177,58 180,63 C183,58 189,54 196,54 C208,54 218,63 218,76 C218,101 180,126 180,126 Z" />
+    <!-- small inner child/star silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M180,74m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M167,102c0,-8 6,-13 13,-13s13,5 13,13v4h-26v-4z" />
+</vector>

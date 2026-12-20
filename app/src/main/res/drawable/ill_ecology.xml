@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+    <!-- warm morning sun & hills -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.45"
+        android:pathData="M265,50m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+    <path
+        android:fillColor="#4A9B5F"
+        android:fillAlpha="0.18"
+        android:pathData="M0,145 Q90,105 180,135 T360,125 L360,180 L0,180 Z" />
+    <path
+        android:fillColor="#2E7D4A"
+        android:fillAlpha="0.22"
+        android:pathData="M0,158 Q110,128 220,152 T360,142 L360,180 L0,180 Z" />
+    <!-- left pine tree -->
+    <path
+        android:fillColor="#2E7D4A"
+        android:pathData="M140,72l-22,36h12l-18,30h56l-18,-30h12z" />
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M136,138h8v14h-8z" />
+    <!-- main center pine tree -->
+    <path
+        android:fillColor="#1E6B45"
+        android:pathData="M185,46l-28,44h14l-24,38h76l-24,-38h14z" />
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M180,128h10v22h-10z" />
+    <!-- right young sapling -->
+    <path
+        android:fillColor="#3D9A61"
+        android:pathData="M228,84l-18,28h9l-14,22h46l-14,-22h9z" />
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M225,134h6v14h-6z" />
+</vector>

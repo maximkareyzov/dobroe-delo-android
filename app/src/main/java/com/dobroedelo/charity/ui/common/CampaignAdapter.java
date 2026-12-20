@@ -69,6 +69,7 @@ public class CampaignAdapter extends RecyclerView.Adapter<CampaignAdapter.ViewHo
 
         void bind(Campaign campaign) {
             b.bannerContainer.setBackgroundResource(BannerStyleHelper.getBannerDrawable(campaign.getBannerKey()));
+            b.ivBannerIllustration.setImageResource(BannerStyleHelper.getIllustrationDrawable(campaign.getBannerKey()));
             b.tvCategoryBadge.setText(campaign.getCategory());
             b.tvUrgentBadge.setVisibility(campaign.isUrgent() ? View.VISIBLE : View.GONE);
             b.tvFundName.setText(campaign.getFundName());

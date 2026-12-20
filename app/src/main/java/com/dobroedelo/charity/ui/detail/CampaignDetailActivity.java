@@ -101,6 +101,7 @@ public class CampaignDetailActivity extends AppCompatActivity {
 
     private void renderCampaign(Campaign c) {
         binding.heroBanner.setBackgroundResource(BannerStyleHelper.getBannerDrawable(c.getBannerKey()));
+        binding.ivHeroIllustration.setImageResource(BannerStyleHelper.getIllustrationDrawable(c.getBannerKey()));
         binding.tvFundBadge.setText(c.getFundName() + " • Проверен");
         binding.tvTitle.setText(c.getTitle());
         binding.tvCollected.setText(FormatUtils.formatRubles(c.getCollectedAmount()));

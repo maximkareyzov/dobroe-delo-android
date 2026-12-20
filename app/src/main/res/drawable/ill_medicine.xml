@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+    <!-- soft background circles -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.30"
+        android:pathData="M85,35m-60,0a60,60 0,1 1,120 0a60,60 0,1 1,-120 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.25"
+        android:pathData="M285,135m-68,0a68,68 0,1 1,136 0a68,68 0,1 1,-136 0" />
+    <path
+        android:fillColor="#2D87C8"
+        android:fillAlpha="0.16"
+        android:pathData="M180,90m-56,0a56,56 0,1 1,112 0a56,56 0,1 1,-112 0" />
+    <!-- shield + medical cross -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M180,46l36,14v28c0,24 -15,43 -36,50 -21,-7 -36,-26 -36,-50V60l36,-14z" />
+    <path
+        android:fillColor="#2D87C8"
+        android:pathData="M172,72h16v14h14v16h-14v14h-16v-14h-14v-16h14z" />
+    <!-- pulse accent line -->
+    <path
+        android:strokeColor="#2D87C8"
+        android:strokeWidth="3"
+        android:strokeAlpha="0.45"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62,96h40l8,-14 10,28 9,-14h10" />
+    <path
+        android:strokeColor="#2D87C8"
+        android:strokeWidth="3"
+        android:strokeAlpha="0.45"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M222,96h12l8,-14 10,28 9,-14h38" />
+</vector>
